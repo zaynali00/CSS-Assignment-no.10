@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Position Property</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>CSS Position Property</h1>
+        <p>Assignment no. 10 of CSS (POSITION and their types)</p>
+    </header>
+    
+    <div class="container">
+        <div class="content">
+            <section class="intro">
+                <h2>What is the CSS Position Property?</h2>
+                <p>The CSS <code>position</code> property specifies the type of positioning method used for an element. It's a fundamental concept in CSS layout that allows you to control where and how elements are placed on a web page.</p>
+                
+                <div class="note">
+                    <p><strong>Note:</strong> The position property works with the top, right, bottom, and left properties to determine the final location of positioned elements.</p>
+                </div>
+            </section>
+            
+            <section class="example">
+                <h2>1. position: static</h2>
+                <p>This is the default value. Elements are positioned according to the normal flow of the document. The top, right, bottom, left, and z-index properties have no effect.</p>
+                
+                <pre><code>.element {
+    position: static;
+}</code></pre>
+                
+                <div class="position-container">
+                    <div class="position-box static-box">Static</div>
+                    <p>This element is positioned statically. It appears in the normal flow of the document.</p>
+                </div>
+            </section>
+            
+            <section class="example">
+                <h2>2. position: relative</h2>
+                <p>The element is positioned relative to its normal position. Setting the top, right, bottom, or left properties will adjust the element away from its normal position.</p>
+                
+                <pre><code>.element {
+    position: relative;
+    top: 20px;
+    left: 30px;
+}</code></pre>
+                
+                <div class="position-container">
+                    <div class="position-box relative-box">Relative</div>
+                    <p>This element is positioned relatively. It's offset from its normal position (shown with dashed outline).</p>
+                </div>
+            </section>
+            
+            <section class="example">
+                <h2>3. position: absolute</h2>
+                <p>The element is removed from the normal document flow and positioned relative to its nearest positioned ancestor (if any) or to the initial containing block. Other elements will behave as if it doesn't exist.</p>
+                
+                <pre><code>.element {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}</code></pre>
+                
+                <div class="position-container" style="position: relative;">
+                    <div class="reference">Relative Parent</div>
+                    <div class="position-box absolute-box">Absolute</div>
+                    <p>This element is positioned absolutely relative to its container (which has position: relative).</p>
+                </div>
+            </section>
+            
+            <section class="example">
+                <h2>4. position: fixed</h2>
+                <p>The element is removed from the normal document flow and positioned relative to the viewport. It stays in the same place even when the page is scrolled.</p>
+                
+                <pre><code>.element {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}</code></pre>
+                
+                <div class="position-container">
+                    <div class="position-box fixed-box">Fixed</div>
+                    <p>This element is positioned fixed relative to the viewport. It will stay in the bottom right corner even when you scroll.</p>
+                </div>
+            </section>
+            
+            <section class="example">
+                <h2>5. position: sticky</h2>
+                <p>The element is positioned based on the user's scroll position. It toggles between relative and fixed positioning depending on the scroll offset.</p>
+                
+                <pre><code>.element {
+    position: sticky;
+    top: 0;
+}</code></pre>
+                
+                <div class="position-container" style="height: 200px; overflow: auto;">
+                    <p>Scroll inside this container to see the sticky behavior:</p>
+                    <div class="position-box sticky-box">Sticky</div>
+                    <p>Content line 1</p>
+                    <p>Content line 2</p>
+                    <p>Content line 3</p>
+                    <p>Content line 4</p>
+                    <p>Content line 5</p>
+                    <p>Content line 6</p>
+                    <p>Content line 7</p>
+                    <p>Content line 8</p>
+                    <p>Content line 9</p>
+                    <p>Content line 10</p>
+                </div>
+            </section>
+        </div>
+        
+        <div class="sidebar">
+            <h2>Quick Summary</h2>
+            
+            <table class="summary-table">
+                <tr>
+                    <th>Value</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td> <strong>static</strong></td>
+                    <td>Default value. Elements render in order, as they appear in the document flow.</td>
+                </tr>
+                <tr>
+                    <td><strong>relative</strong></td>
+                    <td>Positioned relative to its normal position.</td>
+                </tr>
+                <tr>
+                    <td><strong>absolute</strong></td>
+                    <td>Positioned relative to the nearest positioned ancestor.</td>
+                </tr>
+                <tr>
+                    <td><strong>fixed</strong></td>
+                    <td>Positioned relative to the browser window.</td>
+                </tr>
+                <tr>
+                    <td><strong>sticky</strong></td>
+                    <td>Positioned based on the user's scroll position.</td>
+                </tr>
+            </table>
+            
+            <h2>Key Points to Remember</h2>
+            <ul>
+                <li>Always specify the positioning context for absolute elements</li>
+                <li>Fixed elements don't move when scrolling</li>
+                <li>Sticky elements need a threshold value (top, bottom, etc.)</li>
+                <li>Positioned elements create a stacking context</li>
+                <li>Use z-index to control stacking order of positioned elements</li>
+            </ul>
+            
+            
+        </div>
+    </div>
+    
+    <footer>
+        <p>Created by ZAIN </p>
+        <p>Remember me in your prayers</p>
+       
+    </footer>
+</body>
+</html>
+		
